@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="last-modified" content="2017-09-20 19:46:41 +0000">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- meta "search-domain" used for google site search function google_search() -->
+    <meta name="search-domain" value="http://data-lessons.github.io/library-shell">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap-theme.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/lesson.css" />
+    
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon-lc.ico" />
+    
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+	<script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+	<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+	<![endif]-->
+    <title>Shell Lessons for Librarians: Working with free text</title>
+  </head>
+  <body>
+    <div class="container">
+      
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      
+      
+
+      
+      <a class="navbar-brand" href="../">Home</a>
+
+    </div>
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+
+	
+        <li><a href="../conduct/">Code of Conduct</a></li>
+
+	
+        
+        <li><a href="../setup/">Setup</a></li>
+        <li class="dropdown">
+          <a href="../" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Episodes <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            
+            <li><a href="../01-intro-shell/">What is the shell?</a></li>
+            
+            <li><a href="../02-counting-mining/">Counting and mining with the shell</a></li>
+            
+            <li><a href="../03-free-text/">Working with free text</a></li>
+            
+	    <li role="separator" class="divider"></li>
+            <li><a href="../aio/">All in one page (Beta)</a></li>
+          </ul>
+        </li>
+	
+
+	
+	
+        <li class="dropdown">
+          <a href="../" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Extras <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../reference/">Reference</a></li>
+            
+            <li><a href="../about/">About</a></li>
+            
+            <li><a href="../discuss/">Discussion</a></li>
+            
+            <li><a href="../figures/">Figures</a></li>
+            
+            <li><a href="../guide/">Instructor Notes</a></li>
+            
+          </ul>
+        </li>
+	
+
+	
+        <li><a href="../license/">License</a></li>
+	
+	<li><a href="https://github.com/data-lessons/library-shell/edit/gh-pages/_episodes/03-free-text.md">Improve this page <span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></a></li>
+	
+      </ul>
+      <form class="navbar-form navbar-right" role="search" id="search" onsubmit="google_search(); return false;">
+        <div class="form-group">
+          <input type="text" id="google-search" placeholder="Search..." aria-label="Google site search">
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>
+
+
+<div class="row">
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../02-counting-mining/"><span class="glyphicon glyphicon-menu-left" aria-hidden="true"></span><span class="sr-only">previous episode</span></a>
+      
+    </h3>
+  </div>
+  <div class="col-md-10">
+    
+    <h3 class="maintitle"><a href="../">Shell Lessons for Librarians</a></h3>
+    
+  </div>
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../"><span class="glyphicon glyphicon-menu-up" aria-hidden="true"></span><span class="sr-only">lesson home</span></a>
+      
+    </h3>
+  </div>
+</div>
+
+<article>
+<div class="row">
+  <div class="col-md-1">
+  </div>
+  <div class="col-md-10">
+    <h1 class="maintitle">Working with free text</h1>
+  </div>
+  <div class="col-md-1">
+  </div>
+</div>
+
+
+<blockquote class="objectives">
+  <h2>Overview</h2>
+
+  <div class="row">
+    <div class="col-md-3">
+      <strong>Teaching:</strong> 20 min
+      <br/>
+      <strong>Exercises:</strong> 40 min
+    </div>
+    <div class="col-md-9">
+      <strong>Questions</strong>
+      <ul>
+	
+	<li><p>How do we work with complex files?</p>
+</li>
+	
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+    </div>
+    <div class="col-md-9">
+      <strong>Objectives</strong>
+      <ul>
+	
+	<li><p>Use shell tools to clean and tranform free text</p>
+</li>
+	
+      </ul>
+    </div>
+  </div>
+
+</blockquote>
+
+<h3 id="working-with-free-text">Working with free text</h3>
+
+<p>So far we have looked at how to use the Unix shell to manipulate, count, and 
+mine tabulated data. Some libary data, especially digitised documents, is much messier than 
+tabular metadata. Nonetheless many of the same techniques can be applied 
+to non-tabulated data, such as free text, we just need to think carefully about 
+what it is we are counting and how we can get the best out of the Unix shell.</p>
+
+<p>Thankfully there are plenty of folks out there doing this sort of work and we 
+can borrow what they do as an introduction to working with these more complex files. 
+So for this final exercise we’re going to leap forward a little in terms 
+of difficulty to a scenario where we won’t learn about everything that 
+is happening in detail or discuss at length each command. We’re going 
+to prepare and pull apart texts to demonstrate some of the potential applications of the Unix shell. And where commands we’ve learnt about are used, 
+I’ve left some of the figuring out to do to you - so please refer to your notes if you get stuck!</p>
+
+<p>Before going any further, speak to the person next to and choose which type of text you’d like to work on together. You have three options:</p>
+
+<ul>
+  <li>An example of hand transcribed text: <em>Gulliver’s Travels</em> (1735)</li>
+  <li>An example of text captured by an optical character recognition process: <em>General Report on the Physiography of Maryland. A dissertation, etc. (Reprinted from Report of Maryland State Weather Service.) [With maps and illustrations.]</em> 1898 (from <a href="https://dx.doi.org/10.21250/db12">https://dx.doi.org/10.21250/db12</a>)</li>
+  <li>An example of a webpage: Piper’s World (a GeoCities page from 1999 saved at <a href="http://wayback.archive.org/web/20091020080943/http:/geocities.com/Heartland/Hills/7649/diary.html">archive.org</a>)</li>
+</ul>
+
+<h2 id="option-1-hand-transcribed-text">Option 1: Hand transcribed text</h2>
+
+<h3 id="grabbing-a-text-cleaning-it-up">Grabbing a text, cleaning it up</h3>
+
+<p>Head to:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cd data
+</code></pre>
+</div>
+
+<p>We’re going to work with <code class="highlighter-rouge">gulliver.txt</code> file we made in the previous lesson.</p>
+
+<p>Let’s look at the file.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ less -N gulliver.txt
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>      1 &lt;U+FEFF&gt;The Project Gutenberg eBook, Gulliver's Travels, by Jonatha
+      1 n Swift
+      2 
+      3 
+      4 This eBook is for the use of anyone anywhere at no cost and with
+      5 almost no restrictions whatsoever.  You may copy it, give it away o
+      5 r
+      6 re-use it under the terms of the Project Gutenberg License included
+      7 with this eBook or online at www.gutenberg.org
+      8 
+      9 
+     10 
+     11 
+     12 
+     13 Title: Gulliver's Travels
+     14        into several remote nations of the world
+     15 
+     16 
+     17 Author: Jonathan Swift
+     18 
+     19 
+     20 
+     21 Release Date: June 15, 2009  [eBook #829]
+     22 
+     23 Language: English
+     24 
+     25 Character set encoding: UTF-8
+     26 
+     27 
+     28 ***START OF THE PROJECT GUTENBERG EBOOK GULLIVER'S TRAVELS***
+     29 
+     30 
+     31 Transcribed from the 1892 George Bell and Sons edition by David Pri
+     31 ce,
+     32 email ccx074@pglaf.org
+     33 
+     34 
+     35 
+</code></pre>
+</div>
+
+<p>We’re going to start by using the <code class="highlighter-rouge">sed</code> command. The command allows you to edit files directly.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ sed '9352,9714d' gulliver.txt &gt; gulliver-nofoot.txt 
+</code></pre>
+</div>
+
+<p>The command <code class="highlighter-rouge">sed</code> in combination with the <code class="highlighter-rouge">d</code> 
+value will look at <code class="highlighter-rouge">gulliver.txt</code> and delete all 
+values between the rows specified. The <code class="highlighter-rouge">&gt;</code> action then 
+prompts the script to this edited text to the new file specified.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ sed '1,37d' gulliver-nofoot.txt &gt; gulliver-noheadfoot.txt
+</code></pre>
+</div>
+
+<p>This does the same as before, but for the header.</p>
+
+<p>You now have a cleaner text. The next step is to 
+prepare it even further for rigorous analysis.</p>
+
+<p>We now use the <code class="highlighter-rouge">tr</code> command, used for translating or 
+deleting characters. Type and run:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr -d [:punct:] &lt; gulliver-noheadfoot.txt &gt; gulliver-noheadfootpunct.txt
+</code></pre>
+</div>
+
+<p>This uses the translate command and a special syntax to remove all punctuation. 
+It also requires the use of both the output redirect <code class="highlighter-rouge">&gt;</code> we have seen and the input redirect <code class="highlighter-rouge">&lt;</code> we haven’t seen.</p>
+
+<p>Finally regularise the text by removing all the uppercase lettering.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr [:upper:] [:lower:] &lt; gulliver-noheadfootpunct.txt &gt; gulliver-clean.txt
+</code></pre>
+</div>
+
+<p>Open the <code class="highlighter-rouge">gulliver-clean.txt</code> in a text editor. Note how the text has been transformed ready for analysis.</p>
+
+<h3 id="pulling-a-text-apart-counting-word-frequencies">Pulling a text apart, counting word frequencies</h3>
+
+<p>We are now ready to pull the text apart.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr ' ' '\n' &lt; gulliver-clean.txt | sort | uniq -c | sort -r &gt; gulliver-final.txt
+</code></pre>
+</div>
+
+<p>Here we’ve made extended use of the pipes we saw in <a href="http://data-lessons.github.io/library-shell/02-counting-mining/">Counting and mining with the shell</a>. The first part of this script uses the translate command again, this time to translate every blank space into <code class="highlighter-rouge">\n</code> which renders as a new line. Every word in the file will at this stage have its own line.</p>
+
+<p>The second part uses the <code class="highlighter-rouge">sort</code> command to rearrange the text from its original order into an alphabetical configuration.</p>
+
+<p>The third part uses <code class="highlighter-rouge">uniq</code>, another new command, in combination with the <code class="highlighter-rouge">-c</code> flag to remove duplicate lines and to produce a word count of those duplicates.</p>
+
+<p>The fourth and final part sorts the text again by the counts of duplicates generated in step three.</p>
+
+<p><strong>Note: there are a few bits of punctuation in here - I’ve left these in 
+deliberately as you should always bug fix! The internet is a always a 
+good place to start searching for why this might have happened (something about the <code class="highlighter-rouge">punct</code> command we used…)</strong></p>
+
+<p>Either way we have now taken the text apart and produced a 
+count for each word in it. This is data we can prod and poke 
+and visualise, that can form the basis of our investigations, 
+and can compare with other texts processed in the same way. 
+And if we need to run a different set of transformation for 
+a different analysis, we can return to <code class="highlighter-rouge">gulliver-clean.txt</code> to start that work.</p>
+
+<p>And all this using a few commands on an otherwise unassuming but very powerful command line.</p>
+
+<h2 id="option-2-optical-character-recognised-text">Option 2: Optical character recognised text</h2>
+
+<h3 id="grabbing-a-text-cleaning-it-up-1">Grabbing a text, cleaning it up</h3>
+
+<p>Head to:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cd data
+</code></pre>
+</div>
+
+<p>We’re going to work with <code class="highlighter-rouge">000003160_01_text.json</code>.</p>
+
+<p>Let’s look at the file.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ less -N 000003160_01_text.json
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>      1 [[1, ""], [2, ""], [3, ""], [4, ""], [5, ""], [6, ""], [7, "A GENERAL RE
+      1 PORT ON THE PHYSIOGRAPHY OF MARYLAND A DISSERTATION PRESENTED TO THE PRE
+      1 SIDENT AND FACULTY OF THE JOHNS HOPKINS UNIVERSITY FOR THE DEGREE OF DOC
+      1 TOR OF PHILOSOPHY BY CLEVELAND ABBE, Jr. BALTIMORE, MD. MAY, 1898."], [8
+      1 , ""], [9, ""], [10, "A MAP S H OW I N G THE PHYSIOGRAPHIC PROVINCES OF
+      1 MARYLAND AND Their Subdivisions Scale 1 : 2,000.000. 32 Miles-1 Inch"],
+      1 [11, "A GENERAL REPORT ON THE PHYSIOGRAPHY OF MARYLAND A DISSERTATION PR
+      1 ESENTED TO THE PRESIDENT AND FACULTY OF THE JOHNS HOPKINS UNIVERSITY FOR
+      1  THE DEGREE OF DOCTOR OF PHILOSOPHY BY CLEVELAND ABBE, Jr. BALTIMORE, MD
+      1 . MAY, 1898."], [12, "PRINTED BY tL%t jfricbcnrtxifti Compang BALTIMORE,
+      1  MD., U. S. A. REPRINTED FROM Report of Maryland State Weather Service,
+      1 Vol. 1, 1899, pp. 41-216."], [13, "A GENERAL REPORT ON THE PHYSIOGRAPHY
+      1 OF MARYLAND Physiographic Processes. INTRODUCTION. From the earliest tim
+      1 es men have observed more or less closely the various phenomena which na
+      1 ture presents, and have sought to find an explanation for them. Among th
+      1 e most interesting of these phe nomena have been those which bear on the
+      1  development of the sur face features of the earth or its topography. Im
+      1 pressed by the size and grandeur of the mountains, their jagged crests a
+      1 nd scarred sides, early students of geographical features were prone to 
+      1 ascribe their origin to great convulsions of the earth's crust, earthqua
+      1 kes and vol canic eruptions. One generation after another comes and goes
+      1 , yet the mountains continue to rear their heads to the same heights, th
+      1 e rivers to run down the mountain sides in the same courses and follow t 
+</code></pre>
+</div>
+
+<p>We’re going to start by using the <code class="highlighter-rouge">tr</code> command, used for translating or 
+deleting characters. Type and run:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr -d [:punct:] &lt; 000003160_01_text.json &gt; 000003160_01_text-nopunct.txt
+</code></pre>
+</div>
+
+<p>This uses the translate command and a special syntax to remove all punctuation. 
+It also requires the use of both the output redirect <code class="highlighter-rouge">&gt;</code> we have seen and the input redirect <code class="highlighter-rouge">&lt;</code> we haven’t seen.</p>
+
+<p>Finally regularise the text by removing all the uppercase lettering.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr [:upper:] [:lower:] &lt; 000003160_01_text-nopunct.txt &gt; 000003160_01_text-clean.txt
+</code></pre>
+</div>
+
+<p>Open the <code class="highlighter-rouge">000003160_01_text-clean.txt</code> in a text editor. Note how the text has been transformed ready for analysis.</p>
+
+<h3 id="pulling-a-text-apart-counting-word-frequencies-1">Pulling a text apart, counting word frequencies</h3>
+
+<p>We are now ready to pull the text apart.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr ' ' '\n' &lt; 000003160_01_text-clean.txt | sort | uniq -c | sort -r &gt; 000003160_01_text-final.txt
+</code></pre>
+</div>
+
+<p>Here we’ve made extended use of the pipes we saw in <a href="http://data-lessons.github.io/library-shell/02-counting-mining/">Counting and mining with the shell</a>. The first part of this script uses the translate command again, this time to translate every blank space into <code class="highlighter-rouge">\n</code> which renders as a new line. Every word in the file will at this stage have its own line.</p>
+
+<p>The second part uses the <code class="highlighter-rouge">sort</code> command to rearrange the text from its original order into an alphabetical configuration.</p>
+
+<p>The third part uses <code class="highlighter-rouge">uniq</code>, another new command, in combination with the <code class="highlighter-rouge">-c</code> flag to remove duplicate lines and to produce a word count of those duplicates.</p>
+
+<p>The fourth and final part sorts the text again by the counts of duplicates generated in step three.</p>
+
+<p><strong>Note: your final output will have one problem - not all the words counted are real words (see the words counted only 1 or 2 times). To better understand what has happened, search online to find out more about Optical Character Recognition of texts</strong></p>
+
+<p>Either way we have now taken the text apart and produced a 
+count for each word in it. This is data we can prod and poke 
+and visualise, that can form the basis of our investigations, 
+and can compare with other texts processed in the same way. 
+And if we need to run a different set of transformation for 
+a different analysis, we can return to <code class="highlighter-rouge">000003160_01_text-clean.txt</code> to start that work.</p>
+
+<p>And all this using a few commands on an otherwise unassuming but very powerful command line.</p>
+
+<h2 id="option-3-a-webpage">Option 3: A webpage</h2>
+
+<h3 id="grabbing-a-text-cleaning-it-up-2">Grabbing a text, cleaning it up</h3>
+
+<p>Head to:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cd data
+</code></pre>
+</div>
+
+<p>We’re going to work with <code class="highlighter-rouge">diary.html</code>.</p>
+
+<p>Let’s look at the file.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ less -N diary.html
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>      1 <span class="c">&lt;!-- This document was created with HomeSite v2.5 --&gt;</span>
+      2 <span class="cp">&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"&gt;</span>
+      3 <span class="nt">&lt;html&gt;</span>
+      4 
+      5 <span class="nt">&lt;head&gt;</span>
+      6 
+      7 
+      8 <span class="nt">&lt;script </span><span class="na">type=</span><span class="s">"text/javascript"</span> <span class="na">src=</span><span class="s">"/static/js/analytics.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+      9 <span class="nt">&lt;script </span><span class="na">type=</span><span class="s">"text/javascript"</span><span class="nt">&gt;</span><span class="nx">archive_analytics</span><span class="p">.</span><span class="nx">values</span><span class="p">.</span><span class="nx">server_name</span><span class="o">=</span><span class="s2">"www
+      9 b-app6.us.archive.org"</span><span class="p">;</span><span class="nx">archive_analytics</span><span class="p">.</span><span class="nx">values</span><span class="p">.</span><span class="nx">server_ms</span><span class="o">=</span><span class="mi">105</span><span class="p">;</span><span class="nt">&lt;/script&gt;</span>
+     10 <span class="nt">&lt;link</span> <span class="na">type=</span><span class="s">"text/css"</span> <span class="na">rel=</span><span class="s">"stylesheet"</span> <span class="na">href=</span><span class="s">"/static/css/banner-styles.c
+     10 ss"</span><span class="nt">/&gt;</span>
+     11 
+     12 
+     13 <span class="nt">&lt;title&gt;</span>Piper's Diary<span class="nt">&lt;/title&gt;</span>
+     14 <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"description"</span>
+     <span class="na">15</span> <span class="na">content=</span><span class="s">"Come visit our shih tzu, Piper.  He has his very own photo gall
+     15 ary, monthly diary, newsletter, and dog site award.  He also maintains d
+     15 og book reviews and quotations.  Come check him out!"</span><span class="nt">&gt;</span>
+     16 <span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"keywords"</span>
+     <span class="na">17</span> <span class="na">content=</span><span class="s">"shih tzu, dog, pet, quotations, award, diary, advice, book, rev
+     17 iew, piper"</span><span class="nt">&gt;</span>
+     18 <span class="nt">&lt;style </span><span class="na">TYPE=</span><span class="s">"text/css"</span> <span class="na">TITLE=</span><span class="s">"Basic Fonts"</span><span class="nt">&gt;</span><span class="err">
+
+</span></code></pre>
+</div>
+
+<p>We’re going to start by using the <code class="highlighter-rouge">sed</code> command. The command allows you to edit files directly.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ sed '265,330d' diary.html &gt; diary-nofoot.txt 
+</code></pre>
+</div>
+
+<p>The command <code class="highlighter-rouge">sed</code> in combination with the <code class="highlighter-rouge">d</code> 
+value will look at <code class="highlighter-rouge">diary.html</code> and delete all 
+values between the rows specified. The <code class="highlighter-rouge">&gt;</code> action then 
+prompts the script to this edited text to the new file specified.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ sed '1,221d' diary-nofoot.txt &gt; diary-noheadfoot.txt
+</code></pre>
+</div>
+
+<p>This does the same as before, but for the header.</p>
+
+<p>You now have a cleaner text. The next step is to 
+prepare it even further for rigorous analysis.</p>
+
+<p>First we wil remove all the html tags. Type and run:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ sed -e 's/&lt;[^&gt;]*&gt;//g' diary-noheadfoot.txt &gt; diary-notags.txt
+</code></pre>
+</div>
+
+<p>Here we are using a regular expression (see the <a href="http://data-lessons.github.io/library-data-intro/04-regular-expressions/">Library Carpentry regular expression lesson</a> to find all valid html tags (anything within angle brackets) and delete them. This is a complex regular expression, do don’t worry too much about how it works! The script also requires the use of both the output redirect <code class="highlighter-rouge">&gt;</code> we have seen and the input redirect <code class="highlighter-rouge">&lt;</code> we haven’t seen.</p>
+
+<p>We’re going to start by using the <code class="highlighter-rouge">tr</code> command, used for translating or 
+deleting characters. Type and run:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr -d [:punct:] &lt; diary-notags.txt &gt; diary-notagspunct.txt
+</code></pre>
+</div>
+
+<p>This uses the translate command and a special syntax to remove all punctuation.</p>
+
+<p>Finally regularise the text by removing all the uppercase lettering.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr [:upper:] [:lower:] &lt; diary-notagspunct.txt &gt; diary-clean.txt
+</code></pre>
+</div>
+
+<p>Open the <code class="highlighter-rouge">diary-clean.txt</code> in a text editor. Note how the text has been transformed ready for analysis.</p>
+
+<h3 id="pulling-a-text-apart-counting-word-frequencies-2">Pulling a text apart, counting word frequencies</h3>
+
+<p>We are now ready to pull the text apart.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tr ' ' '\n' &lt; diary-clean.txt | sort | uniq -c | sort -r &gt; diary-final.txt
+</code></pre>
+</div>
+
+<p>Here we’ve made extended use of the pipes we saw in <a href="http://data-lessons.github.io/library-shell/02-counting-mining/">Counting and mining with the shell</a>. The first part of this script uses the translate command again, this time to translate every blank space into <code class="highlighter-rouge">\n</code> which renders as a new line. Every word in the file will at this stage have its own line.</p>
+
+<p>The second part uses the <code class="highlighter-rouge">sort</code> command to rearrange the text from its original order into an alphabetical configuration.</p>
+
+<p>The third part uses <code class="highlighter-rouge">uniq</code>, another new command, in combination with the <code class="highlighter-rouge">-c</code> flag to remove duplicate lines and to produce a word count of those duplicates.</p>
+
+<p>The fourth and final part sorts the text again by the counts of duplicates generated in step three.</p>
+
+<p>We have now taken the text apart and produced a 
+count for each word in it. This is data we can prod and poke 
+and visualise, that can form the basis of our investigations, 
+and can compare with other texts processed in the same way. 
+And if we need to run a different set of transformation for 
+a different analysis, we can return to <code class="highlighter-rouge">diary-final.txt</code> to start that work.</p>
+
+<p>And all this using a few commands on an otherwise unassuming but very powerful command line.</p>
+
+<h2 id="where-to-go-next">Where to go next</h2>
+
+<p>Deborah S. Ray and Eric J. Ray, <em>Unix and Linux: visual quickstart guide</em>, 4th edition (2009). 
+Invaluable (and not expensive) as a reference guide - especially if you only use the command line sporadically!</p>
+
+<p><a href="http://cli.learncodethehardway.org/book/">The Command Line Crash Course</a> 
+‘learn code the hard way’ – good for reminders of the basics.</p>
+
+<p><a href="https://automatetheboringstuff.com/">Automate the Boring Stuff</a></p>
+
+<p><a href="https://www.coursera.org/course/cs101">Coursera Computer Science 101</a> 
+If you feel you need some context to what we’ve done today, this is ideal 
+covering how computers work, jargon, and key concepts in programming (such 
+as loops and logic). Free, doesn’t have to be taken as a class but in your own time.</p>
+
+<p>Another Coursera course, <a href="https://www.coursera.org/course/pythonlearn">Programming for Everybody (Python)</a> 
+is available and lasts 10 weeks, if you have 2-4 hours to spare per week. 
+Python is popular in research programming as it is readable, relatively simple, and very powerful.</p>
+
+<p>Bill Turkel and the Digital History community more broadly. 
+The second lesson you did today was based on a lesson Bill has on <a href="http://williamjturkel.net/2013/06/15/basic-text-analysis-with-command-line-tools-in-linux/">his website</a> and Bill is also a general editor of the <a href="http://programminghistorian.org/project-team">Programming Historian</a>. The Programming Historian is an open, collaborative book aimed at providing programming lessons to historians. Although the lessons are hooked around problems historians have, their lessons - which cover various programming languages - have a wide applicability - indeed today’s course is based on two lessons I wrote with Ian Milligan, an historian at Waterloo, Canada - for ProgHist. Bill also has a wonderful tutorial on <a href="http://williamjturkel.net/2013/06/30/named-entity-recognition-with-command-line-tools-in-linux/">‘Named Entity Recognition with Command Line Tools in Linux’</a> which I thoroughly recommend if you want to automatically find, markup, and count names, places, and organisations in text files…</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>In this session you have learned to navigate the Unix shell, to undertake some 
+basic file counting, concatenation and deletion, to query across data for common 
+strings, to save results and derived data, and to prepare textual data for rigorous computational analysis.</p>
+
+<p>This only scratches the surface of what the Unix environment is capable of. 
+It is hoped, however, that this session has provided a taster sufficient to 
+prompt further investigation and productive play.</p>
+
+<p>Keep in mind that the full potential the tools can offer may only 
+emerge upon embedding these skills into real projects. Nonetheless, 
+being able to manipulate, count and mine thousands of files is extremely useful. 
+Even a large collection of files which do not contain any alpha-numeric data 
+elements, such as image files, can be easily sorted, selected and queried depending 
+on the amount of description, of metadata contained in each filename. 
+If not a prerequisite of working with the Unix, then taking the time 
+to structure your data in a consistent and predictable manner is 
+certainly a significant step towards getting the most out of Unix 
+commands. And if you can find a way of using the Unix shell regularly - perhaps 
+only to copy or amend files - you’ll keep the basics fresh, meaning that 
+next time you have cause to use the Unix shell for more complex commands, 
+you shouldn’t need to learn it all over again.</p>
+
+<h2 id="references">References</h2>
+
+<p>James Baker and Ian Milligan, ‘Counting and mining research data with Unix’, <em>The Programming Historian</em> (<a href="http://programminghistorian.org/lessons/research-data-with-unix">2014</a>)</p>
+
+<p>Ian Milligan and James Baker, ‘Introduction to the Bash Command Line’, <em>The Programming Historian</em> (<a href="http://programminghistorian.org/lessons/intro-to-bash">2014</a>)</p>
+
+<p>William J. Turkel, ‘Named Entity Recognition with Command Line Tools in Linux’ (<a href="http://williamjturkel.net/2013/06/30/named-entity-recognition-with-command-line-tools-in-linux/">30 June 2013</a>). The section ‘NER Demo’ is adapted from this and shared under a <a href="http://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported</a>.</p>
+
+<p>William J. Turkel, ‘Basic Text Analysis with Command Line Tools in Linux’ (<a href="http://williamjturkel.net/2013/06/15/basic-text-analysis-with-command-line-tools-in-linux/">15 June 2013</a>). The sections ‘Grabbing a text, cleaning it up’ and ‘Pulling a text apart, counting word frequencies’ are adapted from this and shared under a <a href="http://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported</a>.</p>
+
+
+<blockquote class="keypoints">
+  <h2>Key Points</h2>
+  <ul>
+    
+    <li><p>Shell tools can be combined to powerful effect</p>
+</li>
+    
+  </ul>
+</blockquote>
+
+</article>
+
+<div class="row">
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../02-counting-mining/"><span class="glyphicon glyphicon-menu-left" aria-hidden="true"></span><span class="sr-only">previous episode</span></a>
+      
+    </h3>
+  </div>
+  <div class="col-md-10">
+    
+  </div>
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../"><span class="glyphicon glyphicon-menu-up" aria-hidden="true"></span><span class="sr-only">lesson home</span></a>
+      
+    </h3>
+  </div>
+</div>
+
+
+      
+      
+<footer>
+  <div class="row">
+    <div class="col-md-6" align="left">
+      <h4>
+	Copyright &copy; 2016–2017
+	
+	<a href="">Library Carpentry</a>
+	
+      </h4>
+    </div>
+    <div class="col-md-6" align="right">
+      <h4>
+	
+	<a href="https://github.com/data-lessons/library-shell/edit/gh-pages/_episodes/03-free-text.md">Edit on GitHub</a>
+	
+	/
+	<a href="https://github.com/data-lessons/library-shell/blob/gh-pages/CONTRIBUTING.md">Contributing</a>
+	/
+	<a href="https://github.com/data-lessons/library-shell/">Source</a>
+	/
+	<a href="https://github.com/data-lessons/library-shell/blob/gh-pages/CITATION">Cite</a>
+	/
+	<a href="https://gitter.im/LibraryCarpentry/">Contact</a>
+      </h4>
+    </div>
+  </div>
+</footer>
+
+      
+    </div>
+    
+<script src="../assets/js/jquery.min.js"></script>
+<script src="../assets/js/bootstrap.min.js"></script>
+<script src="../assets/js/lesson.js"></script>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-37305346-2', 'auto');
+  ga('send', 'pageview');
+</script>
+
+  </body>
+</html>

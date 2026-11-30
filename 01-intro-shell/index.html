@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="last-modified" content="2017-08-15 05:24:10 +0000">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- meta "search-domain" used for google site search function google_search() -->
+    <meta name="search-domain" value="http://data-lessons.github.io/library-shell">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap-theme.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/lesson.css" />
+    
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon-lc.ico" />
+    
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+	<script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+	<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+	<![endif]-->
+    <title>Shell Lessons for Librarians: What is the shell?</title>
+  </head>
+  <body>
+    <div class="container">
+      
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      
+      
+
+      
+      <a class="navbar-brand" href="../">Home</a>
+
+    </div>
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+
+	
+        <li><a href="../conduct/">Code of Conduct</a></li>
+
+	
+        
+        <li><a href="../setup/">Setup</a></li>
+        <li class="dropdown">
+          <a href="../" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Episodes <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            
+            <li><a href="../01-intro-shell/">What is the shell?</a></li>
+            
+            <li><a href="../02-counting-mining/">Counting and mining with the shell</a></li>
+            
+            <li><a href="../03-free-text/">Working with free text</a></li>
+            
+	    <li role="separator" class="divider"></li>
+            <li><a href="../aio/">All in one page (Beta)</a></li>
+          </ul>
+        </li>
+	
+
+	
+	
+        <li class="dropdown">
+          <a href="../" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Extras <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../reference/">Reference</a></li>
+            
+            <li><a href="../about/">About</a></li>
+            
+            <li><a href="../discuss/">Discussion</a></li>
+            
+            <li><a href="../figures/">Figures</a></li>
+            
+            <li><a href="../guide/">Instructor Notes</a></li>
+            
+          </ul>
+        </li>
+	
+
+	
+        <li><a href="../license/">License</a></li>
+	
+	<li><a href="https://github.com/data-lessons/library-shell/edit/gh-pages/_episodes/01-intro-shell.md">Improve this page <span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></a></li>
+	
+      </ul>
+      <form class="navbar-form navbar-right" role="search" id="search" onsubmit="google_search(); return false;">
+        <div class="form-group">
+          <input type="text" id="google-search" placeholder="Search..." aria-label="Google site search">
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>
+
+
+<div class="row">
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../"><span class="glyphicon glyphicon-menu-up" aria-hidden="true"></span><span class="sr-only">lesson home</span></a>
+      
+    </h3>
+  </div>
+  <div class="col-md-10">
+    
+    <h3 class="maintitle"><a href="../">Shell Lessons for Librarians</a></h3>
+    
+  </div>
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../02-counting-mining/"><span class="glyphicon glyphicon-menu-right" aria-hidden="true"></span><span class="sr-only">next episode</span></a>
+      
+    </h3>
+  </div>
+</div>
+
+<article>
+<div class="row">
+  <div class="col-md-1">
+  </div>
+  <div class="col-md-10">
+    <h1 class="maintitle">What is the shell?</h1>
+  </div>
+  <div class="col-md-1">
+  </div>
+</div>
+
+
+<blockquote class="objectives">
+  <h2>Overview</h2>
+
+  <div class="row">
+    <div class="col-md-3">
+      <strong>Teaching:</strong> 60 min
+      <br/>
+      <strong>Exercises:</strong> 30 min
+    </div>
+    <div class="col-md-9">
+      <strong>Questions</strong>
+      <ul>
+	
+	<li><p>What is the shell?</p>
+</li>
+	
+	<li><p>What is the command line?</p>
+</li>
+	
+	<li><p>Why should I use it?</p>
+</li>
+	
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+    </div>
+    <div class="col-md-9">
+      <strong>Objectives</strong>
+      <ul>
+	
+	<li><p>Explain the basics of the Unix shell</p>
+</li>
+	
+	<li><p>Explain why and how to use the command line</p>
+</li>
+	
+	<li><p>Use shell commands to work with directories and files</p>
+</li>
+	
+	<li><p>Use shell commands to find and manipulate data</p>
+</li>
+	
+      </ul>
+    </div>
+  </div>
+
+</blockquote>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>In this session we will introduce task automation by looking at how data can be manipulated, counted, and mined using the Unix shell,
+a command line interface to your computer and the files to which it has access.</p>
+
+<p>The shell is a program that allows you to interact with your computer using commands. It is the interface used on Linux and UNIX-based systems, such as Mac OS, and can be used on Windows, if installed.</p>
+
+<p>For Windows users, popular shells such as Cygwin or Git Bash provide a Unix-like
+interface. In Windows 10, the Power Shell provides that functionality.</p>
+
+<p>This session will cover a small number of basic commands using Git Bash for Windows users,
+Terminal for Mac OS, and the shell for Linux users. These commands constitute building blocks upon which more
+complex commands can be constructed to fit your data or project.
+<!-- Mention native Bash in Windows 10 -->
+Even if you do not do your own programming or your work currently does not involve the command line, knowing some basics about the shell can be useful.</p>
+
+<p>The shell is one of the most productive programming environments ever created. Once mastered, you can use it to experiment with different commands interactively, then use what you have learned to automate your work. Graphical user interfaces may be better at the first, but the shell is still unbeaten at the second.</p>
+
+<p><em>Note to Lesson Instructor: consider providing an example here of how you’ve used the Unix shell to solve a problem in the last week or month</em></p>
+
+<p><a href="# From SW Carpentry"></a>
+What you can quickly learn is how to query lots of data for the information you want very quickly. Using Bash or any other shell sometimes feels more like programming than like using a mouse. Commands are terse (often only a couple of characters long), their names are frequently cryptic, and their output is lines of text rather than something visual like a graph. On the other hand, with only a few keystrokes, the shell allows you to combine existing tools into powerful pipelines and to handle large volumes of data automatically. This automation not only makes you more productive, but also improves the reproducibility of your workflows by allowing you to save and then repeat them with a few simple commands.
+<a href="# Custom addition"></a>
+Understanding the basics of the shell provides a useful foundation for learning to program, since some of the tasks you learn here such as loops, and the language - values, variables - will translate to programming.</p>
+
+<h2 id="navigating-the-shell">Navigating the shell</h2>
+
+<p>We will begin with the basics of navigating the Unix shell.</p>
+
+<p>Let’s start by opening the shell. This likely results in seeing a black window with a cursor flashing next to a dollar sign.
+This is our command line, and the <code class="highlighter-rouge">$</code> is the command <strong>prompt</strong> to show that the system is ready for our input.
+The appearance of the prompt will vary from system to system, depending on how the set up has been configured,
+but it usually ends with a <code class="highlighter-rouge">$</code>.</p>
+
+<p>When working in the shell, you are always <em>somewhere</em> in the computer’s
+file system, in some folder (directory). We will therefore start by finding out
+where we are by using the <code class="highlighter-rouge">pwd</code> command, which you can use whenever you are unsure
+about where you are. It stands for “print working directory” and the result of the
+command is printed to your standard output, which is the screen.</p>
+
+<p>Let’s type <code class="highlighter-rouge">pwd</code> and hit enter to execute the command:
+(The <code class="highlighter-rouge">$</code> sign is used to indicate a command to be typed on the command prompt,
+ but we never type the <code class="highlighter-rouge">$</code> sign itself, just what follows after it.)</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ pwd
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>/Users/riley
+</code></pre>
+</div>
+
+<p>The output will be a path to your home directory. Let’s check if we recognise it
+by listing the contents of the directory. To do that, we use the <code class="highlighter-rouge">ls</code> command:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>Applications Documents    Library      Music        Public
+Desktop      Downloads    Movies       Pictures
+</code></pre>
+</div>
+
+<p>We may want more information than just a list of files and directories.
+We can get this by specifying various <strong>flags</strong> (also known as <code class="highlighter-rouge">options</code>, <code class="highlighter-rouge">parameters</code>, or, most frequently, 
+<code class="highlighter-rouge">arguments</code>) to go with our basic commands.
+Arguments modify the workings of the command by telling the computer what sort of output or manipulation we want.</p>
+
+<p>If we type <code class="highlighter-rouge">ls -l</code> and hit enter, the computer returns a list of files that contains
+information similar to what we would find in our Finder (Mac) or Explorer (Windows):
+the size of the files in bytes, the date it was created or last modified, and the file name.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls -l
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>total 0
+drwx------+  6 riley  staff   204 Jul 16 11:50 Desktop
+drwx------+  3 riley  staff   102 Jul 16 11:30 Documents
+drwx------+  3 riley  staff   102 Jul 16 11:30 Downloads
+drwx------@ 46 riley  staff  1564 Jul 16 11:38 Library
+drwx------+  3 riley  staff   102 Jul 16 11:30 Movies
+drwx------+  3 riley  staff   102 Jul 16 11:30 Music
+drwx------+  3 riley  staff   102 Jul 16 11:30 Pictures
+drwxr-xr-x+  5 riley  staff   170 Jul 16 11:30 Public
+</code></pre>
+</div>
+
+<p>In everyday usage we are more used to units of measurement like kilobytes, megabytes, and gigabytes.
+Luckily, there’s another flag <code class="highlighter-rouge">-h</code> that when used with the -l option, use unit suffixes:
+Byte, Kilobyte, Megabyte, Gigabyte, Terabyte and Petabyte in order to reduce the
+number of digits to three or less using base 2 for sizes.</p>
+
+<p>Now <code class="highlighter-rouge">ls -h</code> won’t work on its own. When we want to combine two flags,
+we can just run them together. So, by typing <code class="highlighter-rouge">ls -lh</code> and hitting
+enter we receive an output in a human-readable format (note: the order here doesn’t matter).</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls -lh
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>total 0
+drwx------+  6 riley  staff   204B Jul 16 11:50 Desktop
+drwx------+  3 riley  staff   102B Jul 16 11:30 Documents
+drwx------+  3 riley  staff   102B Jul 16 11:30 Downloads
+drwx------@ 46 riley  staff   1.5K Jul 16 11:38 Library
+drwx------+  3 riley  staff   102B Jul 16 11:30 Movies
+drwx------+  3 riley  staff   102B Jul 16 11:30 Music
+drwx------+  3 riley  staff   102B Jul 16 11:30 Pictures
+drwxr-xr-x+  5 riley  staff   170B Jul 16 11:30 Public
+</code></pre>
+</div>
+
+<p>We’ve now spent a great deal of time in our home directory.
+Let’s go somewhere else. We can do that through the <code class="highlighter-rouge">cd</code> or Change Directory command:
+(Note: On Windows and Mac, by default, the case of the file/directory doesn’t matter
+On Linux it does.)</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cd Desktop
+</code></pre>
+</div>
+
+<p>Notice that the command didn’t output anything. This means that it was carried
+out successfully. Let’s check by using <code class="highlighter-rouge">pwd</code>:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ pwd
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>/Users/riley/Desktop
+</code></pre>
+</div>
+
+<p>If something had gone wrong, however, the command would have told you. Let’s
+test that by trying to move into a non-existentdirectory:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cd "Evil plan to destroy the world"
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>bash: cd: Evil plan to destroy the world: No such file or directory
+</code></pre>
+</div>
+
+<p>Notice that we surrounded the name by quotation marks. The <em>arguments</em> given
+to any shell command are separated by spaces, so a way to let them know that
+we mean ‘one single thing called “Evil plan to destroy the world”’, not
+‘six different things’, is to use (single or double) quotation marks.</p>
+
+<p>We’ve now seen how we can go ‘down’ through our directory structure
+(as in into more nested directories). If we want to go back, we can type <code class="highlighter-rouge">cd ..</code>.
+This moves us ‘up’ one directory, putting us back where we started.
+<strong>If we ever get completely lost, the command <code class="highlighter-rouge">cd</code> without any arguments will bring
+us right back to the home directory, the place where we started.</strong></p>
+
+<blockquote class="callout">
+  <h2 id="previous-directory">Previous Directory</h2>
+  <p>To switch back and forth between two directories use <code class="highlighter-rouge">cd -</code>.</p>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="try-exploring">Try exploring</h2>
+
+  <p>Move around the computer, get used to moving in and out of directories,
+see how different file types appear in the Unix shell. Be sure to use the <code class="highlighter-rouge">pwd</code> and 
+<code class="highlighter-rouge">cd</code> commands, and the different flags for the <code class="highlighter-rouge">ls</code> command you learned so far.</p>
+
+  <p>If you run Windows,
+also try typing <code class="highlighter-rouge">explorer .</code> to open Explorer for the current directory
+(the single dot means “current directory”). If you’re on Mac or Linux,
+try <code class="highlighter-rouge">open .</code> instead.</p>
+
+</blockquote>
+
+<p>Being able to navigate the file system is very important for using the Unix shell effectively.
+As we become more comfortable, we can get very quickly to the directory that we want.</p>
+
+<blockquote class="challenge">
+  <h2 id="getting-help">Getting help</h2>
+
+  <p>Use the <code class="highlighter-rouge">man</code> command to invoke the manual page (documentation) for a shell command.
+For example, <code class="highlighter-rouge">man ls</code> displays all the arguments available to you - which saves
+you remembering them all! Try this for each command you’ve learned so far.
+Use the <code class="highlighter-rouge">spacebar</code> to navigate the manual pages. Use <code class="highlighter-rouge">q</code> at any time to quit.</p>
+
+  <p><strong><em>Note</em>: this command is for Mac and Linux users only</strong>. It does not work directly for Windows users.
+If you use windows, you can search for the Shell command on <a href="http://man.he.net/">http://man.he.net/</a>,
+and view the associated manual page.</p>
+
+  <blockquote class="solution">
+    <h2 id="answer">Answer</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ man ls
+</code></pre>
+    </div>
+    <div class="output highlighter-rouge"><pre class="highlight"><code>LS(1)                     BSD General Commands Manual                    LS(1)
+
+NAME
+    ls -- list directory contents
+
+SYNOPSIS
+    ls [-ABCFGHLOPRSTUW@abcdefghiklmnopqrstuwx1] [file ...]
+
+DESCRIPTION
+    For each operand that names a file of a type other than directory, ls
+    displays its name as well as any requested, associated information.  For
+    each operand that names a file of type directory, ls displays the names
+    of files contained within that directory, as well as any requested, asso-
+    ciated information.
+
+    If no operands are given, the contents of the current directory are dis-
+    played.  If more than one operand is given, non-directory operands are
+    displayed first; directory and non-directory operands are sorted sepa-
+    rately and in lexicographical order.
+
+    The following options are available:
+
+    -@      Display extended attribute keys and sizes in long (-l) output.
+
+    -1      (The numeric digit ``one''.)  Force output to be one entry per
+            line.  This is the default when output is not to a terminal.
+
+    -A      List all entries except for . and ...  Always set for the super-
+            user.
+
+...several more pages...
+
+BUGS
+    To maintain backward compatibility, the relationships between the many
+    options are quite complex.
+
+BSD                              May 19, 2002                              BSD
+
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="find-out-about-advanced-ls-commands">Find out about advanced <code class="highlighter-rouge">ls</code> commands</h2>
+
+  <p>Find out, using the manual page, how to list the files in a 
+directory ordered by their filesize. Try it out in different directories. Can you combine it 
+with the <code class="highlighter-rouge">-l</code> <em>argument</em> you learned before?</p>
+
+  <p>Afterwards,
+find out how you can order a list of files based on their last modification date.
+Try ordering files in different directories.</p>
+
+  <blockquote class="solution">
+    <h2 id="answer-1">Answer</h2>
+
+    <p>To order files in a directory by their filesize, in combination with the <code class="highlighter-rouge">-l</code> argument:</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>ls -lS
+</code></pre>
+    </div>
+
+    <p>Note that the <code class="highlighter-rouge">S</code> is <strong>case-sensitive!</strong></p>
+
+    <p>To order files in a directory by their last modification date, in combination with the <code class="highlighter-rouge">-l</code> argument:</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>ls -lt
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<h2 id="working-with-files-and-folders">Working with files and folders</h2>
+
+<p>As well as navigating directories, we can interact with files on the command line:
+we can read them, open them, run them, and even edit them. In fact, there’s really
+no limit to what we <em>can</em> do in the shell, but even experienced shell users still switch to
+graphical user interfaces (GUIs) for many tasks, such as editing formatted text
+documents (Word or OpenOffice), browsing the web, editing images, etc. But if we
+wanted to make the same crop on hundreds of images, say, the pages of a scanned book,
+then we could automate that cropping work by using shell commands.</p>
+
+<p>We will try a few basic ways to interact with files. Let’s first move into the
+<code class="highlighter-rouge">shell-lesson</code> directory on your desktop.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cd
+$ cd Desktop/shell-lesson
+$ pwd
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>/Users/riley/Desktop/shell-lesson
+</code></pre>
+</div>
+
+<p>Here, we will create a new directory and move into it:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ mkdir firstdir
+$ cd firstdir
+</code></pre>
+</div>
+
+<p>Here we used the <code class="highlighter-rouge">mkdir</code> command (meaning ‘make directories’) to create a directory
+named ‘firstdir’. Then we moved into that directory using the <code class="highlighter-rouge">cd</code> command.</p>
+
+<p>But wait! There’s a trick to make things a bit quicker. Let’s go up one directory.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cd ..
+</code></pre>
+</div>
+
+<p>Instead of typing <code class="highlighter-rouge">cd firstdir</code>, let’s try to type <code class="highlighter-rouge">cd f</code> and then hit the Tab key.
+We notice that the shell completes the line to <code class="highlighter-rouge">cd firstdir/</code>.</p>
+
+<blockquote class="callout">
+  <h2 id="tab-for-auto-complete">Tab for Auto-complete</h2>
+  <p>Hitting tab at any time within the shell will prompt it to attempt to auto-complete
+the line based on the files or sub-directories in the current directory.
+Where two or more files have the same characters, the auto-complete will only fill up to the
+first point of difference, after which we can add more characters, and
+try using tab again. We would encourage using this method throughout
+today to see how it behaves (as it saves loads of time and effort!).</p>
+</blockquote>
+
+<h3 id="reading-files">Reading files</h3>
+
+<p>If you are in <code class="highlighter-rouge">firstdir</code>, use <code class="highlighter-rouge">cd ..</code> to get back to the <code class="highlighter-rouge">shell-lesson</code> directory.</p>
+
+<p>Here there are copies of two public domain books downloaded from
+<a href="https://www.gutenberg.org/">Project Gutenberg</a> along with other files we will
+cover later.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls -lh
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>total 139M
+-rw-r--r-- 1 riley staff 3.6M Jan 31 18:47 2014-01-31_JA-africa.tsv
+-rw-r--r-- 1 riley staff 7.4M Jan 31 18:47 2014-01-31_JA-america.tsv
+-rw-rw-r-- 1 riley staff 126M Jun 10  2015 2014-01_JA.tsv
+-rw-r--r-- 1 riley staff 1.4M Jan 31 18:47 2014-02-02_JA-britain.tsv
+-rw-r--r-- 1 riley staff 583K Feb  1 22:53 33504-0.txt
+-rw-r--r-- 1 riley staff 598K Jan 31 18:47 829-0.txt
+</code></pre>
+</div>
+
+<p>The files <code class="highlighter-rouge">829-0.txt</code> and <code class="highlighter-rouge">33504-0.txt</code> holds the content of book #829
+and #33504 on Project Gutenberg. But we’ve forgot <em>which</em> books, so
+we try the <code class="highlighter-rouge">cat</code> command to read the text of the first file:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cat 829-0.txt
+</code></pre>
+</div>
+
+<p>The terminal window erupts and the whole book cascades by (it is printed to
+your terminal). Great, but we can’t really make any sense of that amount of text.</p>
+
+<blockquote class="callout">
+  <h2 id="canceling-commands">Canceling Commands</h2>
+  <p>To cancel this print of <code class="highlighter-rouge">829-0.txt</code>, or indeed any ongoing processes in the Unix shell, hit <code class="highlighter-rouge">Ctrl+C</code></p>
+</blockquote>
+
+<p>Often we just want a quick glimpse of the first or the last part of a file to
+get an idea about what the file is about. To let us do that, the Unix shell
+provides us with the commands <code class="highlighter-rouge">head</code> and <code class="highlighter-rouge">tail</code>.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ head 829-0.txt
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>The Project Gutenberg eBook, Gulliver's Travels, by Jonathan Swift
+
+
+This eBook is for the use of anyone anywhere at no cost and with
+almost no restrictions whatsoever.  You may copy it, give it away or
+re-use it under the terms of the Project Gutenberg License included
+with this eBook or online at www.gutenberg.org
+</code></pre>
+</div>
+
+<p>This provides a view of the first ten lines,
+whereas <code class="highlighter-rouge">tail 829-0.txt</code> provides a perspective on the last ten lines:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ tail 829-0.txt
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>Most people start at our Web site which has the main PG search facility:
+
+    http://www.gutenberg.org
+
+This Web site includes information about Project Gutenberg-tm,
+including how to make donations to the Project Gutenberg Literary
+Archive Foundation, how to help produce our new eBooks, and how to
+subscribe to our email newsletter to hear about new eBooks.
+</code></pre>
+</div>
+
+<p>If ten lines is not enough (or too much), we would check <code class="highlighter-rouge">man head</code>
+to see if there exists an option to specify the number of lines to get
+(there is: <code class="highlighter-rouge">head -n 20</code> will print 20 lines).</p>
+
+<p>Another way to navigate files is to view the contents one screen at a time.
+Type <code class="highlighter-rouge">less 829-0.txt</code> to see the first screen, <code class="highlighter-rouge">spacebar</code> to see the
+next screen and so on, then <code class="highlighter-rouge">q</code> to quit (return to the command prompt).</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ less 829-0.txt
+</code></pre>
+</div>
+
+<p>Like many other shell commands, the commands <code class="highlighter-rouge">cat</code>, <code class="highlighter-rouge">head</code>, <code class="highlighter-rouge">tail</code> and <code class="highlighter-rouge">less</code>
+can take any number of arguments (they can work with any number of files).
+We will see how we can get the first lines of several files at once.
+To save some typing, we introduce a very useful trick first.</p>
+
+<blockquote class="callout">
+  <h2 id="re-using-commands">Re-using commands</h2>
+  <p>On a blank command prompt, hit the up arrow key and notice that the previous
+command you typed appears before your cursor. We can continue pressing the
+up arrow to cycle through your previous commands. The down arrow cycles back
+toward your most recent command. This is another important labour-saving
+function and something we’ll use a lot.</p>
+</blockquote>
+
+<p>Hit the up arrow until you get to the <code class="highlighter-rouge">head 829-0.txt</code> command. Add a space
+and then <code class="highlighter-rouge">33504-0.txt</code> (Remember your friend Tab? Type <code class="highlighter-rouge">3</code> followed by Tab to
+get <code class="highlighter-rouge">33504-0.txt</code>), to produce the following command:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ head 829-0.txt 33504-0.txt
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>==&gt; 829-0.txt &lt;==
+The Project Gutenberg eBook, Gulliver's Travels, by Jonathan Swift
+
+
+This eBook is for the use of anyone anywhere at no cost and with
+almost no restrictions whatsoever.  You may copy it, give it away or
+re-use it under the terms of the Project Gutenberg License included
+with this eBook or online at www.gutenberg.org
+
+
+
+
+==&gt; 33504-0.txt &lt;==
+The Project Gutenberg EBook of Opticks, by Isaac Newton
+
+This eBook is for the use of anyone anywhere at no cost and with
+almost no restrictions whatsoever.  You may copy it, give it away or
+re-use it under the terms of the Project Gutenberg License included
+with this eBook or online at www.gutenberg.org
+
+
+Title: Opticks
+       or, a Treatise of the Reflections, Refractions, Inflections,
+</code></pre>
+</div>
+
+<p>All good so far, but if we had <em>lots</em> of books, it would be tedious to enter
+all the filenames. Luckily the shell supports wildcards! The <code class="highlighter-rouge">?</code> (matches exactly
+one character) and <code class="highlighter-rouge">*</code> (matches zero or more characters) are probably familiar
+from library search systems. We can use the <code class="highlighter-rouge">*</code> wildcard to write the above <code class="highlighter-rouge">head</code>
+command in a more compact way:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ head *.txt
+</code></pre>
+</div>
+
+<blockquote class="callout">
+  <h2 id="more-on-wildcards">More on wildcards</h2>
+  <p>Wildcards are a feature of the shell and will therefore work with <em>any</em> command.
+The shell will expand wildcards to a list of files and/or directories before
+the command is executed, and the command will never see the wildcards.
+As an exception, if a wildcard expression does not match any file, Bash
+will pass the expression as a parameter to the command as it is. For example
+typing <code class="highlighter-rouge">ls *.pdf</code> results in an error message that there is no file called *.pdf.</p>
+</blockquote>
+
+<!-- Timing: Spent 75 minutes to get here -->
+
+<h3 id="moving-copying-and-deleting-files">Moving, copying and deleting files</h3>
+
+<p>We may also want to change the file name to something more descriptive.
+We can <strong>move</strong> it to a new name by using the <code class="highlighter-rouge">mv</code> or move command,
+giving it the old name as the first argument and the new name as the second
+argument:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ mv 829-0.txt gulliver.txt
+</code></pre>
+</div>
+
+<p>This is equivalent to the ‘rename file’ function.</p>
+
+<p>Afterwards, when we perform a <code class="highlighter-rouge">ls</code> command, we will see that it is now called <code class="highlighter-rouge">gulliver.txt</code>:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>2014-01-31_JA-africa.tsv   2014-02-02_JA-britain.tsv  gulliver.txt
+2014-01-31_JA-america.tsv  33504-0.txt
+2014-01_JA.tsv
+</code></pre>
+</div>
+
+<blockquote class="challenge">
+  <h2 id="copying-a-file">Copying a file</h2>
+
+  <p>Instead of <em>moving</em> a file, you might want to <em>copy</em> a file (make a duplicate),
+for instance to make a backup before modifying a file.
+Just like the <code class="highlighter-rouge">mv</code> command, the <code class="highlighter-rouge">cp</code> command takes two arguments: the old name
+and the new name. How would you make a copy of the file <code class="highlighter-rouge">gulliver.txt</code> called
+<code class="highlighter-rouge">gulliver-backup.txt</code>? Try it!</p>
+
+  <blockquote class="solution">
+    <h2 id="answer-2">Answer</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>cp gulliver.txt gulliver-backup.txt
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="renaming-a-directory">Renaming a directory</h2>
+
+  <p>Renaming a directory works in the same way as renaming a file. Try using the
+<code class="highlighter-rouge">mv</code> command to rename the <code class="highlighter-rouge">firstdir</code> directory to <code class="highlighter-rouge">backup</code>.</p>
+
+  <blockquote class="solution">
+    <h2 id="answer-3">Answer</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>mv firstdir backup
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="moving-a-file-into-a-directory">Moving a file into a directory</h2>
+
+  <p>If the last argument you give to the <code class="highlighter-rouge">mv</code> command is a directory, not a file,
+the file given in the first argument will be moved to that directory. Try
+using the <code class="highlighter-rouge">mv</code> command to move the file <code class="highlighter-rouge">gulliver-backup.txt</code> into the
+<code class="highlighter-rouge">backup</code> folder.</p>
+
+  <blockquote class="solution">
+    <h2 id="answer-4">Answer</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>mv gulliver-backup.txt backup
+</code></pre>
+    </div>
+
+    <p>This would also work:</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>mv gulliver-backup.txt backup/gulliver-backup.txt
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="the-wildcards-and-regular-expressions">The wildcards and regular expressions</h2>
+
+  <p>The <code class="highlighter-rouge">?</code> wildcard matches one character. The <code class="highlighter-rouge">*</code> wildcard matches zero or
+more characters. If you attended the lesson on regular expressions, do you
+remember how you would express that as regular expressions?</p>
+
+  <p>(Regular expressions are not a feature of the shell, but some commands support
+them. We’ll get back to that.)</p>
+
+  <blockquote class="solution">
+    <h2 id="answer-5">Answer</h2>
+    <ul>
+      <li>The <code class="highlighter-rouge">?</code> wildcard matches the regular expression <code class="highlighter-rouge">.</code> (a dot)</li>
+      <li>The <code class="highlighter-rouge">*</code> wildcard matches the regular expression <code class="highlighter-rouge">.*</code></li>
+    </ul>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="using-history">Using <code class="highlighter-rouge">history</code></h2>
+  <p>Use the <code class="highlighter-rouge">history</code> command to see a list of all the commands
+you’ve entered during the current session. You can also use <code class="highlighter-rouge">Ctrl + r</code> to do
+a reverse lookup. Hit <code class="highlighter-rouge">Ctrl + r</code>, then start typing any part of the command you’re
+looking for. The past command will autocomplete. Hit <code class="highlighter-rouge">enter</code> to run the command again,
+or press the arrow keys to start editing the command. If you can’t find what you’re
+looking for in the reverse lookup, use <code class="highlighter-rouge">Ctrl + c</code> to return to the prompt. If you want to save your history, maybe to
+extract some commands from which to build a script later on, you can do that with <code class="highlighter-rouge">history &gt; history.txt</code>. 
+This will output all history to 
+a text file called <code class="highlighter-rouge">history.txt</code> that you can later edit. To recall a command from history, enter <code class="highlighter-rouge">history</code>. Note the command number, e.g. 2045. Recall the command by entering <code class="highlighter-rouge">!2045</code>. This will execute the command.</p>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="using-the-echo-command">Using the <code class="highlighter-rouge">echo</code> command</h2>
+  <p>The <code class="highlighter-rouge">echo</code> command simply prints out a text you specify. Try it out: <code class="highlighter-rouge">echo "Library Carpentry is awesome!"</code>. 
+Interesting, isn’t it?</p>
+
+  <p>You can also specify a variable, for instance <code class="highlighter-rouge">NAME=</code> followed by your name. 
+Then type <code class="highlighter-rouge">echo "$NAME is a fantastic library carpentry student"</code>. What happens?</p>
+
+  <p>You can combine both text and normal shell commands using <code class="highlighter-rouge">echo</code>, for example the 
+<code class="highlighter-rouge">pwd</code> command you have learned earlier today. You do this by enclosing a shell 
+command in <code class="highlighter-rouge">$(</code> and <code class="highlighter-rouge">)</code>, for instance <code class="highlighter-rouge">$(pwd)</code>. Now, try out the following: 
+<code class="highlighter-rouge">echo "Finally, it is nice and sunny on" $(date)</code>.
+Note that the output of the <code class="highlighter-rouge">date</code> command is printed together with the text 
+you specified. You can try the same with some of the other commands you have learned so far.</p>
+
+  <p><strong>Why do you think the echo command is actually quite important in the shell environment?</strong></p>
+
+  <blockquote class="solution">
+    <h2 id="answer-6">Answer</h2>
+    <p>You may think there is not much value in such a basic command like <code class="highlighter-rouge">echo</code>. However, from the moment you
+start writing automated shell scripts, it becomes very useful. For instance, you often need 
+to output text to the screen, such as the current status of a script.</p>
+
+    <p>Moreover, you just used a shell variable for the first time, which can be used to temporarily store information, 
+that you can reuse later on. It will give many opportunities from the moment you start writing automated scripts.</p>
+  </blockquote>
+</blockquote>
+
+<p>Finally, onto deleting. We won’t use it now, but if you do want to delete a file,
+for whatever reason, the command is <code class="highlighter-rouge">rm</code>, or remove.</p>
+
+<p>Using wildcards, we can even delete lots of files. And adding the <code class="highlighter-rouge">-r</code> flag we
+can delete folders with all their content.</p>
+
+<p><strong>Unlike deleting from within our graphical user interface, there is <em>no</em> warning,
+<em>no</em> recycling bin from which you can get the files back and no other undo options!</strong>
+For that reason, please be very careful with <code class="highlighter-rouge">rm</code> and extremely careful with <code class="highlighter-rouge">rm -r</code>.</p>
+
+<h3 id="writing-a-loop">Writing a Loop</h3>
+
+<p><strong>Loops</strong> are key to productivity improvements through automation as they allow us to execute
+commands repetitively. Similar to wildcards and tab completion, using loops also reduces the
+amount of typing (and typing mistakes).
+Suppose we have several hundred document files named <code class="highlighter-rouge">project_1825.doc</code>, <code class="highlighter-rouge">project_1863.doc</code>, <code class="highlighter-rouge">XML_project.doc</code>and so on.
+We would like to change these files, but also save a version of the original files, naming the copies
+<code class="highlighter-rouge">backup_project_1825.doc</code> and so on.</p>
+
+<p>We can use a <strong>loop</strong> to do that.
+Here’s a simple example that creates a backup copy of four text files in turn.</p>
+
+<p>Let’s first create those files:</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ touch a.txt b.txt c.txt d.txt
+</code></pre>
+</div>
+<p>This will create four empty files with those names. It is easy to use the shell to create a batch of files in one go.</p>
+
+<p>Now we will use a loop to create a backup version of those files. Accordingly, we enter:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ for filename in *.txt
+&gt; do
+&gt;    echo $filename
+&gt;    cp $filename backup_$filename
+&gt; done
+</code></pre>
+</div>
+
+<div class="output highlighter-rouge"><pre class="highlight"><code>a.txt
+b.txt
+c.txt
+d.txt
+</code></pre>
+</div>
+
+<p>When the shell sees the keyword <code class="highlighter-rouge">for</code>,
+it knows to repeat a command (or group of commands) once for each thing <code class="highlighter-rouge">in</code> a list.
+For each iteration,
+the name of each thing is sequentially assigned to
+the <strong>variable</strong> and the commands inside the loop are executed before moving on to 
+the next thing in the list.
+Inside the loop,
+we call for the variable’s value by putting <code class="highlighter-rouge">$</code> in front of it.
+The <code class="highlighter-rouge">$</code> tells the shell interpreter to treat
+the <strong>variable</strong> as a variable name and substitute its value in its place,
+rather than treat it as text or an external command.</p>
+
+<p>In this example, the list is four filenames: ‘a.txt’, ‘b.txt’, ‘c.txt’, and ‘d.txt’
+Each time the loop iterates, it will assign a file name to the variable <code class="highlighter-rouge">filename</code>
+and run the <code class="highlighter-rouge">cp</code> command.
+The first time through the loop,
+<code class="highlighter-rouge">$filename</code> is <code class="highlighter-rouge">a.txt</code>. 
+The interpreter runs the command <code class="highlighter-rouge">cp</code> on <code class="highlighter-rouge">a.txt</code>, 
+and then prints the filename to the screen (because we asked it to echo each filename as it works its way through the loop).
+For the second iteration, <code class="highlighter-rouge">$filename</code> becomes 
+<code class="highlighter-rouge">b.txt</code>. This time, the shell runs <code class="highlighter-rouge">cp</code> on <code class="highlighter-rouge">b.txt</code>
+and then prints the filename to the screen. The loop performs the same operations for <code class="highlighter-rouge">c.txt</code> and then for <code class="highlighter-rouge">d.txt</code> and then, since 
+the list only included these four items, the shell exits the <code class="highlighter-rouge">for</code> loop at that point.</p>
+
+<blockquote class="callout">
+  <h2 id="follow-the-prompt">Follow the Prompt</h2>
+
+  <p>The shell prompt changes from <code class="highlighter-rouge">$</code> to <code class="highlighter-rouge">&gt;</code> and back again as we were
+typing in our loop. The second prompt, <code class="highlighter-rouge">&gt;</code>, is different to remind
+us that we haven’t finished typing a complete command yet. A semicolon, <code class="highlighter-rouge">;</code>,
+can be used to separate two commands written on a single line.</p>
+</blockquote>
+
+<blockquote class="callout">
+  <h2 id="same-symbols-different-meanings">Same Symbols, Different Meanings</h2>
+
+  <p>Here we see <code class="highlighter-rouge">&gt;</code> being used a shell prompt, whereas <code class="highlighter-rouge">&gt;</code> is also
+used to redirect output.
+Similarly, <code class="highlighter-rouge">$</code> is used as a shell prompt, but, as we saw earlier,
+it is also used to ask the shell to get the value of a variable.</p>
+
+  <p>If the <em>shell</em> prints <code class="highlighter-rouge">&gt;</code> or <code class="highlighter-rouge">$</code> then it expects you to type something,
+and the symbol is a prompt.</p>
+
+  <p>If <em>you</em> type <code class="highlighter-rouge">&gt;</code> or <code class="highlighter-rouge">$</code> yourself, it is an instruction from you that
+the shell to redirect output or get the value of a variable.</p>
+</blockquote>
+
+<p>We have called the variable in this loop <code class="highlighter-rouge">filename</code>
+in order to make its purpose clearer to human readers.
+The shell itself doesn’t care what the variable is called.</p>
+
+<p>This is our first look at loops. We will run another loop in the Counting and Mining with the Shell segment.</p>
+
+<p><img src="../fig/shell_script_for_loop_flow_chart.svg" alt="For Loop in Action" /></p>
+
+
+
+<blockquote class="keypoints">
+  <h2>Key Points</h2>
+  <ul>
+    
+    <li><p>The shell is powerful</p>
+</li>
+    
+    <li><p>Knowing where you are in your directory structure is key to working with the shell</p>
+</li>
+    
+    <li><p>The shell can be used to copy, move, and combine multiple files</p>
+</li>
+    
+  </ul>
+</blockquote>
+
+</article>
+
+<div class="row">
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../"><span class="glyphicon glyphicon-menu-up" aria-hidden="true"></span><span class="sr-only">lesson home</span></a>
+      
+    </h3>
+  </div>
+  <div class="col-md-10">
+    
+  </div>
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../02-counting-mining/"><span class="glyphicon glyphicon-menu-right" aria-hidden="true"></span><span class="sr-only">next episode</span></a>
+      
+    </h3>
+  </div>
+</div>
+
+
+      
+      
+<footer>
+  <div class="row">
+    <div class="col-md-6" align="left">
+      <h4>
+	Copyright &copy; 2016–2017
+	
+	<a href="">Library Carpentry</a>
+	
+      </h4>
+    </div>
+    <div class="col-md-6" align="right">
+      <h4>
+	
+	<a href="https://github.com/data-lessons/library-shell/edit/gh-pages/_episodes/01-intro-shell.md">Edit on GitHub</a>
+	
+	/
+	<a href="https://github.com/data-lessons/library-shell/blob/gh-pages/CONTRIBUTING.md">Contributing</a>
+	/
+	<a href="https://github.com/data-lessons/library-shell/">Source</a>
+	/
+	<a href="https://github.com/data-lessons/library-shell/blob/gh-pages/CITATION">Cite</a>
+	/
+	<a href="https://gitter.im/LibraryCarpentry/">Contact</a>
+      </h4>
+    </div>
+  </div>
+</footer>
+
+      
+    </div>
+    
+<script src="../assets/js/jquery.min.js"></script>
+<script src="../assets/js/bootstrap.min.js"></script>
+<script src="../assets/js/lesson.js"></script>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-37305346-2', 'auto');
+  ga('send', 'pageview');
+</script>
+
+  </body>
+</html>

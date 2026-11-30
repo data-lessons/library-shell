@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="last-modified" content="2017-09-20 19:46:41 +0000">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- meta "search-domain" used for google site search function google_search() -->
+    <meta name="search-domain" value="http://data-lessons.github.io/library-shell">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap-theme.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/lesson.css" />
+    
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon-lc.ico" />
+    
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+	<script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+	<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+	<![endif]-->
+    <title>Shell Lessons for Librarians: Counting and mining with the shell</title>
+  </head>
+  <body>
+    <div class="container">
+      
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      
+      
+
+      
+      <a class="navbar-brand" href="../">Home</a>
+
+    </div>
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+
+	
+        <li><a href="../conduct/">Code of Conduct</a></li>
+
+	
+        
+        <li><a href="../setup/">Setup</a></li>
+        <li class="dropdown">
+          <a href="../" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Episodes <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            
+            <li><a href="../01-intro-shell/">What is the shell?</a></li>
+            
+            <li><a href="../02-counting-mining/">Counting and mining with the shell</a></li>
+            
+            <li><a href="../03-free-text/">Working with free text</a></li>
+            
+	    <li role="separator" class="divider"></li>
+            <li><a href="../aio/">All in one page (Beta)</a></li>
+          </ul>
+        </li>
+	
+
+	
+	
+        <li class="dropdown">
+          <a href="../" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Extras <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../reference/">Reference</a></li>
+            
+            <li><a href="../about/">About</a></li>
+            
+            <li><a href="../discuss/">Discussion</a></li>
+            
+            <li><a href="../figures/">Figures</a></li>
+            
+            <li><a href="../guide/">Instructor Notes</a></li>
+            
+          </ul>
+        </li>
+	
+
+	
+        <li><a href="../license/">License</a></li>
+	
+	<li><a href="https://github.com/data-lessons/library-shell/edit/gh-pages/_episodes/02-counting-mining.md">Improve this page <span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></a></li>
+	
+      </ul>
+      <form class="navbar-form navbar-right" role="search" id="search" onsubmit="google_search(); return false;">
+        <div class="form-group">
+          <input type="text" id="google-search" placeholder="Search..." aria-label="Google site search">
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>
+
+
+<div class="row">
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../01-intro-shell/"><span class="glyphicon glyphicon-menu-left" aria-hidden="true"></span><span class="sr-only">previous episode</span></a>
+      
+    </h3>
+  </div>
+  <div class="col-md-10">
+    
+    <h3 class="maintitle"><a href="../">Shell Lessons for Librarians</a></h3>
+    
+  </div>
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../03-free-text/"><span class="glyphicon glyphicon-menu-right" aria-hidden="true"></span><span class="sr-only">next episode</span></a>
+      
+    </h3>
+  </div>
+</div>
+
+<article>
+<div class="row">
+  <div class="col-md-1">
+  </div>
+  <div class="col-md-10">
+    <h1 class="maintitle">Counting and mining with the shell</h1>
+  </div>
+  <div class="col-md-1">
+  </div>
+</div>
+
+
+<blockquote class="objectives">
+  <h2>Overview</h2>
+
+  <div class="row">
+    <div class="col-md-3">
+      <strong>Teaching:</strong> 60 min
+      <br/>
+      <strong>Exercises:</strong> 30 min
+    </div>
+    <div class="col-md-9">
+      <strong>Questions</strong>
+      <ul>
+	
+	<li><p>How can I count data?</p>
+</li>
+	
+	<li><p>How can I find data within files?</p>
+</li>
+	
+	<li><p>How can I combine existing commands to do new things?</p>
+</li>
+	
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+    </div>
+    <div class="col-md-9">
+      <strong>Objectives</strong>
+      <ul>
+	
+	<li><p>Demonstrate counting lines, words, and characters with the shell command wc and appropriate flags</p>
+</li>
+	
+	<li><p>Use strings to mine files and extract matched lines with the shell</p>
+</li>
+	
+	<li><p>Create complex single line commands by combining shell commands and regular expressions to mine files</p>
+</li>
+	
+	<li><p>Redirect a command’s output to a file.</p>
+</li>
+	
+	<li><p>Process a file instead of keyboard input using redirection.</p>
+</li>
+	
+	<li><p>Construct command pipelines with two or more stages.</p>
+</li>
+	
+	<li><p>Explain Unix’s ‘small pieces, loosely joined’ philosophy.</p>
+</li>
+	
+      </ul>
+    </div>
+  </div>
+
+</blockquote>
+
+<h2 id="counting-and-mining-data">Counting and mining data</h2>
+
+<p>Now that you know how to navigate the shell, we will move onto
+learning how to count and mine data using a few of the standard shell commands.
+While these commands are unlikely to revolutionise your work by themselves,
+they’re very versatile and will add to your foundation for working in the shell
+and for learning to code. The commands also replicate the sorts of uses library users might make of library data.</p>
+
+<h2 id="counting-and-sorting">Counting and sorting</h2>
+
+<p>We will begin by counting the contents of files using the Unix shell.
+We can use the Unix shell to quickly generate counts from across files,
+something that is tricky to achieve using the graphical user interfaces of standard office suites.</p>
+
+<p>Let’s start by navigating to the directory that contains our data using the
+<code class="highlighter-rouge">cd</code> command:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cd shell-lesson
+</code></pre>
+</div>
+
+<p>Remember, if at any time you are not sure where you are in your directory structure,
+use the <code class="highlighter-rouge">pwd</code> command to find out:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ pwd
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>/Users/riley/Desktop/shell-lesson
+</code></pre>
+</div>
+
+<p>And let’s just check what files are in the directory and how large they
+are with <code class="highlighter-rouge">ls -lh</code>:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls -lh
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>total 139M
+-rw-r--r-- 1 riley staff 3.6M Jan 31 18:47 2014-01-31_JA-africa.tsv
+-rw-r--r-- 1 riley staff 7.4M Jan 31 18:47 2014-01-31_JA-america.tsv
+-rw-rw-r-- 1 riley staff 126M Jun 10  2015 2014-01_JA.tsv
+-rw-r--r-- 1 riley staff 1.4M Jan 31 18:47 2014-02-02_JA-britain.tsv
+-rw-r--r-- 1 riley staff 583K Feb  1 22:53 33504-0.txt
+drwxr-xr-x 2 riley staff   68 Feb  2 00:58 backup
+-rw-r--r-- 1 riley staff 598K Jan 31 18:47 gulliver.txt
+</code></pre>
+</div>
+
+<p>In this episode we’ll focus on the dataset <code class="highlighter-rouge">2014-01_JA.tsv</code>, that contains
+journal article metadata, and the three <code class="highlighter-rouge">.tsv</code> files derived from the original
+dataset. Each of these three .tsv files includes all data where a keyword such
+as <code class="highlighter-rouge">africa</code> or <code class="highlighter-rouge">america</code> appears in the ‘Title’ field of <code class="highlighter-rouge">2014-01_JA.tsv</code>.</p>
+
+<blockquote class="callout">
+  <h2 id="csv-and-tsv-files">CSV and TSV Files</h2>
+  <p>CSV (Comma-separated values) is a common plain text format for storing tabular
+data, where each record occupies one line and the values are separated by commas.
+TSV (Tab-separated values) is just the same except that values are separated by
+tabs rather than commas. Confusingly, CSV is sometimes used to refer to both CSV,
+TSV and variations of them. The simplicity of the formats make them great for
+exchange and archival. They are not bound to a specific program (unlike Excel
+files, say, there is no <code class="highlighter-rouge">CSV</code> program, just lots and lots of programs that
+support the format, including Excel by the way.), and you wouldn’t have any
+problems opening a 40 year old file today if you came across one.</p>
+</blockquote>
+<!-- hm, reminds me of MARC -->
+
+<p><code class="highlighter-rouge">wc</code> is the “word count” command: it counts the number of lines, words, bytes
+and characters in files. Since we love the wildcard operator, let’s run the command
+<code class="highlighter-rouge">wc *.tsv</code> to get counts for all the <code class="highlighter-rouge">.tsv</code> files in the current directory
+(it takes a little time to complete):</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc *.tsv
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>    13712    511261   3773660 2014-01-31_JA-africa.tsv
+    27392   1049601   7731914 2014-01-31_JA-america.tsv
+   507732  17606310 131122144 2014-01_JA.tsv
+     5375    196999   1453418 2014-02-02_JA-britain.tsv
+   554211  19364171 144081136 total
+</code></pre>
+</div>
+
+<p>The first three columns contains the number of lines, words and bytes
+(to show number characters you have to use a flag).</p>
+
+<p>If we only have a handful of files to compare, it might be faster or more convenient
+to just check with Microsoft Excel, OpenRefine or your favourite text editor, but
+when we have tens, hundreds or thousands of documents, the Unix shell has a clear
+speed advantage. The real power of the shell comes from being able to combine commands
+and automate tasks, though. We will touch upon this slightly.</p>
+
+<p>For now, we’ll see how we can build a simple pipeline to find the shortest file
+in terms of number of lines. We start by adding the <code class="highlighter-rouge">-l</code> flag to get only the
+number of lines, not the number of words and bytes:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -l *.tsv
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>    13712 2014-01-31_JA-africa.tsv
+    27392 2014-01-31_JA-america.tsv
+   507732 2014-01_JA.tsv
+     5375 2014-02-02_JA-britain.tsv
+   554211 total
+</code></pre>
+</div>
+
+<p>The <code class="highlighter-rouge">wc</code> command itself doesn’t have a flag to sort the output, but as we’ll
+see, we can combine three differen shell commands to get what we want.</p>
+
+<p>First, we have the <code class="highlighter-rouge">wc -l *.tsv</code> command. We will save the output from this
+command in a new file. To do that, we <em>redirect</em> the output from the command
+to a file using the ‘greater than’ sign (&gt;), like so:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -l *.tsv &gt; lengths.txt
+</code></pre>
+</div>
+
+<p>There’s no output now since the output went into the file <code class="highlighter-rouge">lengths.txt</code>, but
+we can check that the output indeed ended up in the file using <code class="highlighter-rouge">cat</code> or <code class="highlighter-rouge">less</code>
+(or Notepad or any text editor).</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ cat lengths.txt
+</code></pre>
+</div>
+<div class="bash highlighter-rouge"><pre class="highlight"><code>    13712 2014-01-31_JA-africa.tsv
+    27392 2014-01-31_JA-america.tsv
+   507732 2014-01_JA.tsv
+     5375 2014-02-02_JA-britain.tsv
+   554211 total
+</code></pre>
+</div>
+
+<p>Next, there is the <code class="highlighter-rouge">sort</code> command. We’ll use the <code class="highlighter-rouge">-n</code> flag to specify that we
+want numerical sorting, not lexical sorting, we output the results into
+yet another file, and we use <code class="highlighter-rouge">cat</code> to check the results:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ sort -n lengths.txt &gt; sorted-lengths.txt
+$ cat sorted-lengths.txt
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>     5375 2014-02-02_JA-britain.tsv
+    13712 2014-01-31_JA-africa.tsv
+    27392 2014-01-31_JA-america.tsv
+   507732 2014-01_JA.tsv
+   554211 total
+</code></pre>
+</div>
+
+<p>Finally we have our old friend <code class="highlighter-rouge">head</code>, that we can use to get the first line
+of the <code class="highlighter-rouge">sorted-lengths.txt</code>:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ head -n 1 sorted-lengths.txt
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>     5375 2014-02-02_JA-britain.tsv
+</code></pre>
+</div>
+
+<p>But we’re really just interested in the end result, not the intermediate
+results now stored in <code class="highlighter-rouge">lengths.txt</code> and <code class="highlighter-rouge">sorted-lengths.txt</code>. What if we could
+send the results from the first command (<code class="highlighter-rouge">wc -l *.tsv</code>) directly to the next
+command (<code class="highlighter-rouge">sort -n</code>) and then the output from that command to <code class="highlighter-rouge">head -n 1</code>?
+Luckily we can, using a concept called pipes. On the command line, you make a
+pipe with the vertical bar character |. Let’s try with one pipe first:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -l *.tsv | sort -n
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>     5375 2014-02-02_JA-britain.tsv
+    13712 2014-01-31_JA-africa.tsv
+    27392 2014-01-31_JA-america.tsv
+   507732 2014-01_JA.tsv
+   554211 total
+</code></pre>
+</div>
+
+<p>Notice that this is exactly the same output that ended up in our <code class="highlighter-rouge">sorted-lengths.txt</code>
+earlier. Let’s add another pipe:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -l *.tsv | sort -n | head -n 1
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>     5375 2014-02-02_JA-britain.tsv
+</code></pre>
+</div>
+
+<p>It can take some time to fully grasp pipes and use them efficiently, but it’s a
+very powerful concept that you will find not only in the shell, but also in most
+programming languages.</p>
+
+<p><img src="../fig/redirects-and-pipes.png" alt="Redirects and Pipes" /></p>
+
+<blockquote class="callout">
+  <h2 id="pipes-and-filters">Pipes and Filters</h2>
+  <p>This simple idea is why Unix has been so successful. Instead of creating enormous
+programs that try to do many different things, Unix programmers focus on creating
+lots of simple tools that each do one job well, and that work well with each other.
+This programming model is called “pipes and filters”. We’ve already seen pipes; a
+filter is a program like <code class="highlighter-rouge">wc</code> or <code class="highlighter-rouge">sort</code> that transforms a stream of input into a
+stream of output. Almost all of the standard Unix tools can work this way: unless
+told to do otherwise, they read from standard input, do something with what they’ve
+read, and write to standard output.</p>
+
+  <p>The key is that any program that reads lines of text from standard input and writes
+lines of text to standard output can be combined with every other program that
+behaves this way as well. You can and should write your programs this way so that
+you and other people can put those programs into pipes to multiply their power.</p>
+</blockquote>
+<!-- Copied from https://swcarpentry.github.io/shell-novice/04-pipefilter/ -->
+
+<blockquote class="challenge">
+  <h2 id="adding-another-pipe">Adding another pipe</h2>
+  <p>We have our <code class="highlighter-rouge">wc -l *.tsv | sort -n | head -n 1</code> pipeline. What would happen
+if you piped this into <code class="highlighter-rouge">cat</code>? Try it!</p>
+
+  <blockquote class="solution">
+    <h2 id="solution">Solution</h2>
+    <p>The <code class="highlighter-rouge">cat</code> command just outputs whatever it gets as input, so you get exactly
+the same output from</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -l *.tsv | sort -n | head -n 1
+</code></pre>
+    </div>
+
+    <p>and</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -l *.tsv | sort -n | head -n 1 | cat
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="count-sort-and-print-faded-example">Count, sort and print (faded example)</h2>
+  <p>To count the total lines in every <code class="highlighter-rouge">tsv</code> file, sorting the results and then print the first line of the file we use the following:</p>
+
+  <div class="bash highlighter-rouge"><pre class="highlight"><code>wc -l *.tsv | sort | head -n 1
+</code></pre>
+  </div>
+
+  <p>Now let’s change the scenario. Imagine that we have a directory containing 100 <code class="highlighter-rouge">csv</code> files. We want to know the 10 files that contain the most words. Fill in the blanks below to count the words for each file, put them into order, and then make an output of the 10 files with the most words (Hint: The sort command sorts in ascending order by default).</p>
+
+  <div class="bash highlighter-rouge"><pre class="highlight"><code>__ -w *.csv | sort | ____
+</code></pre>
+  </div>
+
+  <blockquote class="solution bash">
+    <h2 id="solution-1">Solution</h2>
+
+    <p>Here we use the <code class="highlighter-rouge">wc</code> command with the <code class="highlighter-rouge">-w</code> (word) flag on all <code class="highlighter-rouge">csv</code> files, <code class="highlighter-rouge">sort</code> them and then output the last 10 lines using the <code class="highlighter-rouge">tail</code> command.</p>
+    <div class="highlighter-rouge"><pre class="highlight"><code>wc -w *.csv | sort | tail -n 10
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="counting-number-of-files-part-i">Counting number of files, part I</h2>
+  <p>Let’s make a different pipeline. You want to find out how many files and
+directories there are in the current directory. Try to see if you can pipe
+the output from <code class="highlighter-rouge">ls</code> into <code class="highlighter-rouge">wc</code> to find the answer, or something close to the
+answer.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-2">Solution</h2>
+    <p>You get close with</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls -l | wc -l
+</code></pre>
+    </div>
+
+    <p>but the count will be one too high, since the “total” line from <code class="highlighter-rouge">ls</code>
+is included in the count. We’ll get back to a way to fix that later
+when we’ve learned about the <code class="highlighter-rouge">grep</code> command.</p>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="writing-to-files">Writing to files</h2>
+  <p>The <code class="highlighter-rouge">date</code> command outputs the current date and time. Can you write the
+current date and time to a new file called <code class="highlighter-rouge">logfile.txt</code>? Then check
+the contents of the file.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-3">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ date &gt; logfile.txt
+$ cat logfile.txt
+</code></pre>
+    </div>
+    <p>To check the contents, you could also use <code class="highlighter-rouge">less</code> or many other commands.</p>
+
+    <p>Beware that <code class="highlighter-rouge">&gt;</code> will happily overwrite an existing file without warning you,
+so please be careful.</p>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="appending-to-a-file">Appending to a file</h2>
+  <p>While <code class="highlighter-rouge">&gt;</code> writes to a file, <code class="highlighter-rouge">&gt;&gt;</code> appends something to a file. Try to append the
+current date and time to the file <code class="highlighter-rouge">logfile.txt</code>?</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-4">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ date &gt;&gt; logfile.txt
+$ cat logfile.txt
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="counting-the-number-of-words">Counting the number of words</h2>
+
+  <p>Check the manual for the <code class="highlighter-rouge">wc</code> command (either using <code class="highlighter-rouge">man wc</code> or <code class="highlighter-rouge">wc --help</code>)
+to see if you can find out what flag to use to print out the number of words
+(but not the number of lines and bytes). Try it with the <code class="highlighter-rouge">.tsv</code> files.</p>
+
+  <p>If you have time, you can also try to sort the results by piping it to <code class="highlighter-rouge">sort</code>.
+And/or explore the other flags of <code class="highlighter-rouge">wc</code>.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-5">Solution</h2>
+
+    <p>From <code class="highlighter-rouge">man wc</code>, you will see that there is a <code class="highlighter-rouge">-w</code> flag to print the number of
+words:</p>
+
+    <div class="output highlighter-rouge"><pre class="highlight"><code>     -w      The number of words in each input file is written to the standard
+             output.
+</code></pre>
+    </div>
+
+    <p>So to print the word counts of the <code class="highlighter-rouge">.tsv</code> files:</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -w *.tsv
+</code></pre>
+    </div>
+    <div class="output highlighter-rouge"><pre class="highlight"><code>  511261 2014-01-31_JA-africa.tsv
+ 1049601 2014-01-31_JA-america.tsv
+17606310 2014-01_JA.tsv
+  196999 2014-02-02_JA-britain.tsv
+19364171 total
+</code></pre>
+    </div>
+
+    <p>And to sort the lines numerically:</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -w *.tsv | sort -n
+</code></pre>
+    </div>
+    <div class="output highlighter-rouge"><pre class="highlight"><code>  196999 2014-02-02_JA-britain.tsv
+  511261 2014-01-31_JA-africa.tsv
+ 1049601 2014-01-31_JA-america.tsv
+17606310 2014-01_JA.tsv
+19364171 total
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<h2 id="mining-or-searching">Mining or searching</h2>
+
+<p>Searching for something in one or more files is something we’ll often need to do,
+so let’s introduce a command for doing that: <code class="highlighter-rouge">grep</code> (short for <strong>global regular
+expression print</strong>). As the name suggests, it supports regular expressions and
+is therefore only limited by your imagination, the shape of your data, and - when
+working with thousands or millions of files - the processing power at your disposal.</p>
+
+<p>To begin using <code class="highlighter-rouge">grep</code>, first navigate to the <code class="highlighter-rouge">shell-lesson</code> directory if not already
+there. Then create a new directory “results”:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ mkdir results
+</code></pre>
+</div>
+
+<p>Now let’s try our first search:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep 1999 *.tsv
+</code></pre>
+</div>
+
+<p>Remember that the shell will expand <code class="highlighter-rouge">*.tsv</code> to a list of all the .tsv files in the
+directory. <code class="highlighter-rouge">grep</code> will then search these for instances of the string “1999” and
+print the matching lines.</p>
+
+<blockquote class="callout">
+  <h2 id="strings">Strings</h2>
+  <p>A string is a sequence of characters, or “a piece of text”.</p>
+</blockquote>
+
+<p>Press the up arrow once in order to cycle back to your most recent action.
+Amend <code class="highlighter-rouge">grep 1999 *.tsv</code> to <code class="highlighter-rouge">grep -c 1999 *.tsv</code> and hit enter.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -c 1999 *.tsv
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>2014-01-31_JA-africa.tsv:804
+2014-01-31_JA-america.tsv:1478
+2014-01_JA.tsv:28767
+2014-02-02_JA-britain.tsv:284
+</code></pre>
+</div>
+
+<p>The shell now prints the number of times the string 1999 appeared in each file.
+If you look at the output from the previous command, this tends to refer to the
+date field for each journal article.</p>
+
+<p>We will try another search:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -c revolution *.tsv
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>2014-01-31_JA-africa.tsv:20
+2014-01-31_JA-america.tsv:34
+2014-01_JA.tsv:867
+2014-02-02_JA-britain.tsv:9
+</code></pre>
+</div>
+
+<p>We got back the counts of the instances of the string <code class="highlighter-rouge">revolution</code> within the files.
+Now, amend the above command to the below and observe how the output of each is different:</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -ci revolution *.tsv
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>2014-01-31_JA-africa.tsv:118
+2014-01-31_JA-america.tsv:1018
+2014-01_JA.tsv:9327
+2014-02-02_JA-britain.tsv:122
+</code></pre>
+</div>
+
+<p>This repeats the query, but prints a case
+insensitive count (including instances of both <code class="highlighter-rouge">revolution</code> and <code class="highlighter-rouge">Revolution</code> and other variants).
+Note how the count has increased nearly 30 fold for those journal article
+titles that contain the keyword ‘america’. As before, cycling back and
+adding <code class="highlighter-rouge">&gt; results/</code>, followed by a filename (ideally in .txt format), will save the results to a data file.</p>
+
+<p>So far we have counted strings in file and printed to the shell or to
+file those counts. But the real power of <code class="highlighter-rouge">grep</code> comes in that you can
+also use it to create subsets of tabulated data (or indeed any data)
+from one or multiple files.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -i revolution *.tsv
+</code></pre>
+</div>
+
+<p>This script looks in the defined files and prints any lines containing <code class="highlighter-rouge">revolution</code>
+(without regard to case) to the shell.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -i revolution *.tsv &gt; results/2016-07-19_JAi-revolution.tsv
+</code></pre>
+</div>
+
+<p>This saves the subsetted data to file.</p>
+
+<p>However, if we look at this file, it contains every instance of the
+string ‘revolution’ including as a single word and as part of other words
+such as ‘revolutionary’. This perhaps isn’t as useful as we thought…
+Thankfully, the <code class="highlighter-rouge">-w</code> flag instructs <code class="highlighter-rouge">grep</code> to look for whole words only,
+giving us greater precision in our search.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -iw revolution *.tsv &gt; results/DATE_JAiw-revolution.tsv
+</code></pre>
+</div>
+
+<p>This script looks in both of the defined files and
+exports any lines containing the whole word <code class="highlighter-rouge">revolution</code> (without regard to case)
+to the specified .tsv file.</p>
+
+<p>We can show the difference between the files we created.</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ wc -l results/*.tsv
+</code></pre>
+</div>
+<div class="output highlighter-rouge"><pre class="highlight"><code>   10695 2016-07-19_JAi-revolution.tsv
+    7859 2016-07-19_JAw-revolution.tsv
+   18554 total
+</code></pre>
+</div>
+
+<p>Finally, we’ll use the <strong>regular expression syntax</strong> covered earlier to search for similar words.</p>
+
+<blockquote class="callout">
+  <h2 id="basic-and-extended-regular-expressions">Basic and extended regular expressions</h2>
+  <p>There is unfortunately both <a href="https://www.gnu.org/software/grep/manual/html_node/Basic-vs-Extended.html">“basic” and “extended” regular expressions</a>.
+This is a common cause of confusion, since most tutorials, including ours, teach
+extended regular expression, but <code class="highlighter-rouge">grep</code> uses basic by default.
+Unles you want to remember the details, make your life easy by always using
+extended regular expressions (<code class="highlighter-rouge">-E</code> flag) when doing something more complex
+than searching for a plain string.</p>
+</blockquote>
+
+<p>The regular expression ‘fr[ae]nc[eh]’ will match “france”, “french”, but also “frence” and “franch”.
+It’s generally a good idea to enclose the expression in single quotation marks, since
+that ensures the shell sends it directly to grep without any processing (such as trying to
+expand the wildcard operator *).</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -iwE 'fr[ae]nc[eh]' *.tsv
+</code></pre>
+</div>
+
+<p>The shell will print out each matching line.</p>
+
+<p>We include the <code class="highlighter-rouge">-o</code> flag to print only the matching part of the lines e.g.
+(handy for isolating/checking results):</p>
+
+<div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -iwEo 'fr[ae]nc[eh]' *.tsv
+</code></pre>
+</div>
+
+<blockquote class="callout">
+  <h2 id="invalid-option--o">Invalid option – o?</h2>
+  <p>If you get an error message “invalid option – o” when running the above command, it means you use a version of
+<code class="highlighter-rouge">grep</code> that doesn’t support the <code class="highlighter-rouge">-o</code> flag. This is for instance the case with the version of <code class="highlighter-rouge">grep</code> that comes with
+Git Bash on Windows. Since the flag is not crucial to this lesson, please just relax and ignore the problem. If you
+really needed the flag, however, you could have installed another version of <code class="highlighter-rouge">grep</code>. The situation for Windows users
+also improves on Windows 10 with the new Bash on Windows.</p>
+</blockquote>
+
+<p>Pair up with your neighbor and work on these exercies:</p>
+
+<blockquote class="challenge">
+  <h2 id="case-sensitive-search">Case sensitive search</h2>
+  <p>Search for all case sensitive instances of
+a word you choose in all four derived tsv files in this directory.
+Print your results to the shell.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-6">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep hero *.tsv
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="case-sensitive-search-in-select-files">Case sensitive search in select files</h2>
+  <p>Search for all case sensitive instances of a word you choose in
+the ‘America’ and ‘Africa’ tsv files in this directory.
+Print your results to the shell.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-7">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep hero *a.tsv
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="count-words-case-sensitive">Count words (case sensitive)</h2>
+  <p>Count all case sensitive instances of a word you choose in
+the ‘America’ and ‘Africa’ tsv files in this directory.
+Print your results to the shell.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-8">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -c hero *a.tsv
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="count-words-case-insensitive">Count words (case insensitive)</h2>
+  <p>Count all case insensitive instances of that word in the ‘America’ and ‘Africa’ tsv files
+in this directory. Print your results to the shell.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-9">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -ci hero *a.tsv
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="case-insensitive-search-in-select-files">Case insensitive search in select files</h2>
+  <p>Search for all case insensitive instances of that
+word in the ‘America’ and ‘Africa’ tsv files in this directory. Print your results to  a file <code class="highlighter-rouge">results/new.tsv</code>.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-10">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -i hero *a.tsv &gt; results/new.tsv
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="case-insensitive-search-in-select-files-whole-word">Case insensitive search in select files (whole word)</h2>
+  <p>Search for all case insensitive instances of that whole word
+in the ‘America’ and ‘Africa’ tsv files in this directory. Print your results to a file <code class="highlighter-rouge">results/new2.tsv</code>.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-11">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -iw hero *a.tsv &gt; results/new2.tsv
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="searching-with-regular-expressions">Searching with regular expressions</h2>
+  <p>Use regular expressions to find all ISSN numbers
+(four digits followed by hyphen followed by four digits)
+in <code class="highlighter-rouge">2014-01_JA.tsv</code> and print the results to a file <code class="highlighter-rouge">results/issns.tsv</code>.
+Note that you might have to use the <code class="highlighter-rouge">-E</code> flag (or <code class="highlighter-rouge">-P</code> with some versions
+of <code class="highlighter-rouge">grep</code>, e.g. with Git Bash on Windows.).</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-12">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -E '\d{4}-\d{4}' 2014-01_JA.tsv &gt; issns.tsv
+</code></pre>
+    </div>
+
+    <p>or</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -P '\d{4}-\d{4}' 2014-01_JA.tsv &gt; issns.tsv
+</code></pre>
+    </div>
+
+    <p>If you came up with something more advanced, perhaps including word boundaries,
+please share your result on the Etherpad and give yourself a pat on the shoulder.</p>
+
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="finding-unique-values">Finding unique values</h2>
+  <p>If you pipe something to the <code class="highlighter-rouge">uniq</code> command, it will filter out duplicate lines
+and only return unique ones. Try piping the output from the command in the last exercise
+to <code class="highlighter-rouge">uniq</code> and then to <code class="highlighter-rouge">wc -l</code> to count the number of unique ISSN values.
+Note: This exercise requires the <code class="highlighter-rouge">-o</code> flag. See the callout box “Invalid option – o?”
+above.</p>
+
+  <blockquote class="solution">
+    <h2 id="solution-13">Solution</h2>
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ grep -Eo '\d{4}-\d{4}' 2014-01_JA.tsv | uniq | wc -l
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<blockquote class="challenge">
+  <h2 id="counting-number-of-files-part-ii">Counting number of files, part II</h2>
+  <p>In the earlier counting exercise in this episode, you tried counting the number
+of files and directories in the current directory.</p>
+
+  <ul>
+    <li>Recall that the command <code class="highlighter-rouge">ls -l | wc -l</code> took us quite far, but the result was one
+too high because it included the “total” line in the line count.</li>
+    <li>With the knowledge of <code class="highlighter-rouge">grep</code>, can you figure out how to exclude the “total”
+line from the <code class="highlighter-rouge">ls -l</code> output?</li>
+    <li>Hint: You want to exclude any line <em>starting</em>
+with the text “total”. The hat character (^) is used
+in regular expressions to indicate the start of a line.</li>
+  </ul>
+
+  <blockquote class="solution">
+    <h2 id="solution-14">Solution</h2>
+    <p>To find any lines starting with “total”, we would use:</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls -l | grep -E '^total'
+</code></pre>
+    </div>
+
+    <p>To *exclude those lines, we add the <code class="highlighter-rouge">-v</code> flag:</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls -l | grep -v -E '^total'
+</code></pre>
+    </div>
+
+    <p>The grand finale is to pipe this into <code class="highlighter-rouge">wc -l</code>:</p>
+
+    <div class="bash highlighter-rouge"><pre class="highlight"><code>$ ls -l | grep -v -E '^total' | wc -l
+</code></pre>
+    </div>
+  </blockquote>
+</blockquote>
+
+<h3 id="using-a-loop-to-count-words">Using a Loop to Count Words</h3>
+
+<p>We will now use a loop to automate the counting of certain words within a document.</p>
+
+<p>Go to http://www.gutenberg.org/cache/epub/514/pg514.txt and save the file to your Desktop.</p>
+
+<p>We will now rename the file.</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ mv pg514.txt littlewomen.txt
+</code></pre>
+</div>
+
+<p>This will rename the file to something easier to type.</p>
+
+<p>Now let’s create our loop. In the loop, we will ask the computer to go through the text, looking for each girl’s name,
+and count the number of times it appears. The results will print to the screen.</p>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>$ for name in "Jo" "Meg" "Beth" "Amy"
+&gt; do
+&gt;    echo $name
+&gt;    grep $name littlewomen.txt | wc -w
+&gt; done
+</code></pre>
+</div>
+
+<div class="bash output highlighter-rouge"><pre class="highlight"><code>Jo
+18877
+Meg
+8314
+Beth
+5684
+Amy
+7933
+</code></pre>
+</div>
+
+
+<blockquote class="keypoints">
+  <h2>Key Points</h2>
+  <ul>
+    
+    <li><p>The shell can be used to count elements of documents</p>
+</li>
+    
+    <li><p>The shell can be used to search for patterns within files</p>
+</li>
+    
+    <li><p>Command can be used to count and mine any number of files</p>
+</li>
+    
+    <li><p>Commands and flags can be combined to build complex queries specific to your work</p>
+</li>
+    
+  </ul>
+</blockquote>
+
+</article>
+
+<div class="row">
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../01-intro-shell/"><span class="glyphicon glyphicon-menu-left" aria-hidden="true"></span><span class="sr-only">previous episode</span></a>
+      
+    </h3>
+  </div>
+  <div class="col-md-10">
+    
+  </div>
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../03-free-text/"><span class="glyphicon glyphicon-menu-right" aria-hidden="true"></span><span class="sr-only">next episode</span></a>
+      
+    </h3>
+  </div>
+</div>
+
+
+      
+      
+<footer>
+  <div class="row">
+    <div class="col-md-6" align="left">
+      <h4>
+	Copyright &copy; 2016–2017
+	
+	<a href="">Library Carpentry</a>
+	
+      </h4>
+    </div>
+    <div class="col-md-6" align="right">
+      <h4>
+	
+	<a href="https://github.com/data-lessons/library-shell/edit/gh-pages/_episodes/02-counting-mining.md">Edit on GitHub</a>
+	
+	/
+	<a href="https://github.com/data-lessons/library-shell/blob/gh-pages/CONTRIBUTING.md">Contributing</a>
+	/
+	<a href="https://github.com/data-lessons/library-shell/">Source</a>
+	/
+	<a href="https://github.com/data-lessons/library-shell/blob/gh-pages/CITATION">Cite</a>
+	/
+	<a href="https://gitter.im/LibraryCarpentry/">Contact</a>
+      </h4>
+    </div>
+  </div>
+</footer>
+
+      
+    </div>
+    
+<script src="../assets/js/jquery.min.js"></script>
+<script src="../assets/js/bootstrap.min.js"></script>
+<script src="../assets/js/lesson.js"></script>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-37305346-2', 'auto');
+  ga('send', 'pageview');
+</script>
+
+  </body>
+</html>
